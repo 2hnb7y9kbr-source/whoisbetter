@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who is better</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#f5f5f7;--m:#a1a1aa;--blue:#0a84ff;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--ease:cubic-bezier(.32,1.4,.5,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;background:#050507}
+body{margin:0;min-height:100dvh;color:var(--t);font:500 16px -apple-system,"Plus Jakarta Sans",sans-serif;text-align:center}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 20% 20%,#1d2b6b99,transparent),radial-gradient(40% 35% at 85% 75%,#4a1d6b80,transparent),#050507;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,4%) scale(1.08)}}
+main{max-width:600px;margin:auto;padding:32px 16px}
+h1{font-size:clamp(34px,10vw,58px);font-weight:800;letter-spacing:-.04em;margin:0 0 24px;background:linear-gradient(100deg,#fff 30%,#8ab8ff 45%,#c9a5ff 55%,#fff 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+#app{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:20px;backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 #ffffff1f,0 30px 70px #0009}
+#app:empty{display:none}
+h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:8px 0}h3{font-size:15px;font-weight:600;color:var(--m);margin:4px 0 16px}
+input,select,button{font:600 16px -apple-system,"Plus Jakarta Sans",sans-serif;width:100%;padding:14px 16px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--t)}
+select option{background:#18181b}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;background:var(--blue);border-color:transparent;box-shadow:inset 0 1px 0 #ffffff40;transition:transform .35s var(--ease),background .25s,box-shadow .25s}
+button.alt{background:#ffffff17;border-color:var(--line)}
+button:not(:disabled):hover{transform:scale(1.03)}
+button:not(:disabled):active{transform:scale(1.07)}
+button.done{background:#fff;color:#000;box-shadow:0 0 24px #ffffff66}
+button:disabled{opacity:.35;cursor:default}
+label{display:block;text-align:left;margin-top:12px;font-size:13px;color:var(--m)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{display:flex;flex-direction:column;align-items:center;gap:6px;background:#ffffff0d;border:1px solid var(--line);border-radius:20px;padding:12px;transition:transform .45s var(--ease),box-shadow .3s;animation:in .5s backwards}
+.card:hover,.card:active{transform:scale(1.04);box-shadow:0 18px 40px #000a}
+@keyframes in{from{opacity:0;translate:0 14px}}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.card button{margin-top:auto}
+.thing{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.card div:not(.thing):not(.nums){color:var(--m);font-size:14px}.card p{margin:0;color:var(--m)}
+.win{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 0 36px #0a84ff66}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;margin-top:auto}
+.nums button{padding:10px 0;margin:0;font-size:14px;border-radius:10px;background:#ffffff17}
+.nums button:active{transform:scale(1.25)}.nums button.done{background:#fff}
+#msg{color:var(--m)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+body::after{content:"";position:fixed;inset:-48px;z-index:-1;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;-webkit-mask:radial-gradient(#000,transparent 80%);mask:radial-gradient(#000,transparent 80%);animation:grid 6s linear infinite}
+@keyframes grid{to{transform:translate(48px,48px)}}
+header{margin-bottom:22px}.logo{width:92px;height:92px;overflow:visible;animation:float 3.5s ease-in-out infinite alternate;filter:drop-shadow(0 8px 24px #6d5dfc88)}
+@keyframes float{to{transform:translateY(-8px)}}
+h1{animation:pop .8s var(--ease) backwards;background:none;color:var(--t);line-height:1;margin:6px 0 0}
+h1 small{display:block;font-size:18px;letter-spacing:.45em;padding-left:.45em}
+h1 b{display:block;font-size:clamp(52px,16vw,84px);font-style:italic;padding:0 .12em;letter-spacing:-.02em;background:linear-gradient(100deg,#38bdf8,#818cf8,#e879f9,#fb7185,#38bdf8) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 4px 0 #1e1b4b) drop-shadow(0 0 18px #818cf866)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+.home{display:grid;grid-template-columns:1fr 1fr;gap:12px}.home button{flex-direction:column;aspect-ratio:1;margin:0}.home .ico{width:44px;height:44px}.home #r{grid-column:1/-1;aspect-ratio:auto;flex-direction:row}.home #r .ico{width:20px;height:20px}
+.vs{grid-auto-rows:1fr}.pic{width:100%;aspect-ratio:1;border-radius:14px;background:#ffffff0d;display:grid;place-items:center;object-fit:cover}.pic .ico{width:45%;height:45%;opacity:.35}
+.thing{min-height:2.5em;display:grid;place-items:center;line-height:1.2}
+.row{display:grid;grid-template-columns:44px 64px 1fr auto;align-items:center;gap:12px;text-align:left;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:18px;background:#ffffff0d;animation:in .5s backwards}
+.row .thing{display:block;min-height:0;font-size:17px}.row small{display:block;color:var(--m)}
+.rank{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:#ffffff17}
+.row:nth-of-type(1) .rank{background:#ffd60a;color:#000}.row:nth-of-type(2) .rank{background:#d4d4d8;color:#000}.row:nth-of-type(3) .rank{background:#d98e4a;color:#000}
+.aura{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:12px 8px;border-radius:16px;border:1px solid color-mix(in srgb,var(--a) 60%,transparent);background:color-mix(in srgb,var(--a) 16%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--a) 55%,transparent),inset 0 1px 0 #ffffff55;text-shadow:0 0 12px var(--a)}
+.aura::before{content:"";position:absolute;inset:-10% -60%;z-index:-1;background:repeating-linear-gradient(100deg,transparent 0,var(--a) 9%,transparent 14%,#ffffff55 17%,transparent 25%);filter:blur(9px);opacity:.6;animation:curtain 4s ease-in-out infinite alternate}
+@keyframes curtain{to{transform:translateX(22%) skewX(-10deg)}}
+.row{grid-template-columns:40px auto 1fr auto}.row img.pic{width:56px}.row .aura{padding:8px 10px}
+.sw{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;align-items:center;margin:8px 0}
+.sw button,.sw input{width:100%;aspect-ratio:1;min-height:0;margin:0;padding:0;border-radius:50%}
+.sw button{background:var(--a)}.sw button.on{outline:2px solid #fff;outline-offset:2px}.sw input{cursor:pointer;overflow:hidden}
+.sw input::-webkit-color-swatch-wrapper{padding:0}.sw input::-webkit-color-swatch{border:0;border-radius:50%}
+.sw input{background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);border:3px solid transparent}
+main:has(.home){min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.home{grid-template-columns:1fr;max-width:320px;margin:auto}.home button,.home #r{grid-column:auto;aspect-ratio:auto;flex-direction:row;min-height:64px;font-size:18px}.home .ico,.home #r .ico{width:24px;height:24px}
+#splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;background:radial-gradient(circle,#1b1740,#050507 70%);transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .logo{width:170px;height:170px;animation:spin 1.6s cubic-bezier(.6,0,.3,1) 2}
+@keyframes spin{0%{transform:perspective(600px) rotateY(0)}55%,100%{transform:perspective(600px) rotateY(360deg)}}
+#splash .bolt{transform-origin:48px 58px;animation:bolt 1.6s ease-out 2}
+@keyframes bolt{0%,50%,100%{transform:none;filter:none}72%{transform:scale(1.35);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ffd60a)}}
+#splash .crown{animation:jump 1.6s ease-out 2}
+@keyframes jump{0%,55%,100%{transform:none}70%{transform:translateY(-16px)}82%{transform:none}90%{transform:translateY(-5px)}}
+#splash p{margin:0;font-weight:800;font-size:20px;letter-spacing:.3em;animation:blink .8s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.35}}
+</style></head><body><main>
+<header><svg class="logo" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="g1" x2="1" y2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="g2" x2="1" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#e11d74"/></linearGradient></defs><rect class="l" x="6" y="24" width="46" height="60" rx="12" fill="url(#g1)" transform="rotate(-9 29 54)"/><rect class="r" x="44" y="24" width="46" height="60" rx="12" fill="url(#g2)" transform="rotate(9 67 54)"/><path d="M32 22l-2-16 11 8 7-12 7 12 11-8-2 16z" fill="#ffd60a" class="crown"/><path class="bolt" d="M53 36L35 60h12l-4 20 19-27H50z" fill="#fff"/></svg><h1 aria-label="Who is better"><small>WHO IS</small><b>BETTER</b></h1></header>
+<div id="app"></div><p id="msg" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const P={c:'M12 5v14M5 12h14',j:'M14 4h5v16h-5M4 12h11M11 8l4 4-4 4',r:'M4 12a8 8 0 1 0 3-6M4 4v5h5',go:'M5 12h14M13 6l6 6-6 6',in:'M7 4l13 8-13 8z',start:'M7 4l13 8-13 8z',sharer:'M9 9h11v11H9zM5 15H4V4h11v1',rev:'M4 13l5 5L20 6',nx:'M5 12h14M13 6l6 6-6 6',new:'M12 5v14M5 12h14',bk:'M19 12H5M11 6l-6 6 6 6',vote:'M4 13l5 5L20 6',img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4'};
+const ico=n=>`<svg class="ico" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+const pic=c=>c.img?`<img class="pic" src="${esc(c.img)}" alt="">`:'';
+const COLORS=['#0a84ff','#30d5c8','#32d74b','#ffd60a','#ff9f0a','#ff453a','#ff375f','#bf5af2'];
+let aura=COLORS[0];
+const thing=c=>`<div class="thing aura" style="--a:${/^#[0-9a-f]{6}$/i.test(c.col)?c.col:COLORS[0]}"><span>${esc(c.item)}</span></div>`;
+new MutationObserver(()=>app.querySelectorAll('button:not([data-n]):not([data-c])').forEach(b=>{const k=b.dataset.v?'vote':b.id;if(P[k]&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ico(k))})).observe(app,{childList:true,subtree:true});
+const me=get('wibId')||Math.random().toString(36).slice(2,10); put('wibId',me);
+let client,base,H=null,S=null,photo='',last='',sel={n:0,v:null,notes:[0,0]};
+
+async function connect(code,pass){
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code+'|'+pass));
+  base='whoisbetter27/'+[...new Uint8Array(h)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(client)client.end(true);
+  client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+  client.on('connect',()=>{$('#msg').textContent='';client.subscribe(base+(H?'/in':'/state'),{qos:1});if(H)publish()});
+  client.on('reconnect',()=>$('#msg').textContent='Conectando…');
+  client.on('message',(t,m)=>{try{const d=JSON.parse(m);if(H)handle(d);else{S=d;render()}}catch(e){console.error(e)}});
+}
+function send(d){d.id=me;if(H)handle(d);else client.publish(base+'/in',JSON.stringify(d),{qos:1})}
+
+/* ---------- anfitrión ---------- */
+function handle(d){
+  if(!d||typeof d.id!='string')return;
+  if(d.type=='join'){
+    const name=String(d.name||'').slice(0,18),item=String(d.item||'').slice(0,40);
+    if(!name)return;
+    H.users[d.id]=name;
+    if(H.phase=='lobby'&&item){
+      const img=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{1,40000}$/.test(d.img)?d.img:'';
+      const col=/^#[0-9a-f]{6}$/i.test(d.col)?d.col:'#0a84ff';
+      H.items[d.id]={name,item,img,col,pts:0};
+    }
+  }
+  if(d.type=='vote'&&H.phase=='vote'&&d.match==H.n&&H.users[d.id]){
+    const [a,b]=H.match;
+    if(!H.own&&H.mode=='duelo'&&(d.id==a||d.id==b))return;
+    if(H.mode=='duelo'&&(d.v===a||d.v===b))H.votes[d.id]=d.v;
+    if(H.mode=='notas'&&Array.isArray(d.v)&&d.v.every(x=>x>=1&&x<=10))H.votes[d.id]=d.v.slice(0,2);
+    const can=Object.keys(H.users).filter(u=>H.own||H.mode=='notas'||(u!=a&&u!=b));
+    if(can.every(u=>H.votes[u]))return reveal();
+  }
+  publish();
+}
+function publish(){
+  put('wibHost',H);
+  const final=H.phase=='end'||(H.match&&H.final);
+  const show=H.show=='siempre'||(H.show=='resultado'&&(H.phase=='result'||H.phase=='end'))||(H.show=='final'&&final)||(H.show=='clasif'&&H.phase=='end');
+  const card=id=>{const i=H.items[id];return{id,item:i.item,img:i.img,col:i.col,name:show?i.name:'',pts:i.pts}};
+  S={code:H.code,phase:H.phase,theme:H.theme,mode:H.mode,own:H.own,n:H.n,title:H.title,users:Object.keys(H.users),
+    count:Object.keys(H.items).length,voted:Object.keys(H.votes||{}),win:H.win,res:H.res,coin:H.coin,
+    cards:H.phase=='end'?H.groups.flat().map(card):H.match?H.match.map(card):[]};
+  client.publish(base+'/state',JSON.stringify(S),{qos:1,retain:true});
+  render();
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+/* Cada ronda divide cada grupo en ganadoras y perdedoras hasta ordenar todos los puestos */
+function newRound(){
+  const big=Math.max(...H.groups.map(g=>g.length));
+  if(big<2){H.phase='end';H.match=null;H.votes={};return publish()}
+  const level=Math.ceil(Math.log2(big));
+  const round=['','Final','Semifinales','Cuartos de final','Octavos de final'][level]||'Ronda previa';
+  H.queue=[];H.res_g=[];let pos=1;
+  H.groups.forEach((g,gi)=>{
+    H.res_g[gi]={w:[],l:[]};
+    for(let i=0;i+1<g.length;i+=2)H.queue.push({gi,m:[g[i],g[i+1]],final:level==1,
+      title:level==1?(pos==1?'GRAN FINAL':`Duelo por el puesto ${pos}`):`${round}: puestos ${pos} a ${pos+g.length-1}`});
+    if(g.length%2)H.res_g[gi].w.push(g[g.length-1]);
+    pos+=g.length;
+  });
+  H.queue.reverse();nextMatch();
+}
+function nextMatch(){
+  const q=H.queue.shift();
+  if(!q){H.groups=H.res_g.flatMap(r=>[r.w,r.l]).filter(g=>g.length);return newRound()}
+  Object.assign(H,{match:q.m,gi:q.gi,title:q.title,final:q.final,phase:'vote',votes:{},n:H.n+1,win:null,res:null});
+  publish();
+}
+function reveal(){
+  const [a,b]=H.match,v=Object.values(H.votes);
+  const r=H.mode=='duelo'?[v.filter(x=>x==a).length,v.filter(x=>x==b).length]
+    :[0,1].map(i=>v.length?Math.round(v.reduce((s,x)=>s+x[i],0)/v.length*10)/10:0);
+  H.coin=r[0]==r[1];
+  const w=H.coin?H.match[Math.random()*2|0]:H.match[r[0]>r[1]?0:1],l=w==a?b:a;
+  H.items[a].pts=Math.round((H.items[a].pts+r[0])*10)/10;
+  H.items[b].pts=Math.round((H.items[b].pts+r[1])*10)/10;
+  H.res_g[H.gi].w.push(w);H.res_g[H.gi].l.push(l);
+  Object.assign(H,{res:r,win:w,phase:'result'});publish();
+}
+
+/* ---------- pantallas ---------- */
+function home(){
+  const room=new URLSearchParams(location.search).get('sala');
+  const saved=get('wibHost');
+  if(room)return joinForm(room);
+  app.innerHTML=`<div class="home"><button id="c">Crear partida</button><button class="alt" id="j">Unirse</button>${saved?'<button id="r">Recuperar mi sala '+esc(saved.code)+'</button>':''}</div>`;
+  $('#c').onclick=createForm;$('#j').onclick=()=>joinForm('');
+  if(saved)$('#r').onclick=()=>{H=saved;connect(H.code,H.pass)};
+}
+const nameOpts=sel=>[['siempre','Siempre visibles'],['resultado','Al salir cada resultado'],['final','Solo en las finales'],['clasif','Solo en la clasificación'],['nunca','Nunca (anónimo)']].map(o=>`<option value="${o[0]}" ${o[0]==sel?'selected':''}>${o[1]}</option>`).join('');
+function createForm(){
+  app.innerHTML=`<label>Tema<input id="th" maxlength="50" placeholder="Botas de fútbol"></label>
+  <label>Modo<select id="mo"><option value="duelo">¿Cuál es mejor?</option><option value="notas">Notas del 1 al 10</option></select></label>
+  <label>Nombres<select id="sh">${nameOpts('resultado')}</select></label>
+  <label>Votar tu propia cosa en duelos<select id="ow"><option value="">No</option><option value="1">Sí</option></select></label>
+  <label>Contraseña (opcional)<input id="pw" maxlength="20"></label>
+  <button id="go">Crear sala</button>`;
+  $('#go').onclick=()=>{
+    H={code:Math.random().toString(36).slice(2,7).toUpperCase(),pass:$('#pw').value.trim(),theme:$('#th').value.trim()||'Lo que quieras',
+      mode:$('#mo').value,show:$('#sh').value,own:!!$('#ow').value,phase:'lobby',users:{},items:{},votes:{},n:0};
+    connect(H.code,H.pass);
+  };
+}
+function joinForm(room){
+  app.innerHTML=`<input id="co" placeholder="Código de sala" value="${esc(room)}" maxlength="5"><input id="pw" placeholder="Contraseña (si hay)"><button id="go">Entrar</button>`;
+  $('#go').onclick=()=>{const c=$('#co').value.trim().toUpperCase();if(!c)return;S=null;
+    connect(c,$('#pw').value.trim());
+    app.innerHTML='<p>Buscando la sala… Si no aparece, revisa el código y la contraseña.</p><button id="bk">Volver</button>';
+    $('#bk').onclick=()=>location.href=location.pathname};
+}
+function entry(){
+  return `<input id="nm" placeholder="Tu nombre" maxlength="18">${S.phase=='lobby'?`<input id="it" placeholder="Tu propuesta: ${esc(S.theme)}" maxlength="40"><label>Color del aura</label><div class="sw">${COLORS.map(c=>`<button type="button" data-c="${c}" style="--a:${c}" aria-label="Color ${c}"></button>`).join('')}<input type="color" id="cc" value="${aura}" aria-label="Otro color"></div><div id="prev" class="thing aura" style="--a:${aura}"><span>Así se verá</span></div><label>Foto (opcional)<input id="ph" type="file" accept="image/*"></label>`:''}<button id="in">Entrar a jugar</button>`;
+}
+function bindEntry(){
+  const paint=c=>{aura=c;$('#prev').style.setProperty('--a',c);app.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c==c))};
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>paint(b.dataset.c));
+  if($('#cc')){$('#cc').oninput=e=>paint(e.target.value);paint(aura)}
+  const ph=$('#ph');
+  if(ph)ph.onchange=async()=>{try{
+    const b=await createImageBitmap(ph.files[0]),c=document.createElement('canvas'),s=Math.min(b.width,b.height);
+    c.width=c.height=300;c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,300,300);
+    photo=c.toDataURL('image/jpeg',.6);
+  }catch(e){$('#msg').textContent='No se pudo leer la foto, prueba otra.'}};
+  $('#in').onclick=()=>{
+    const name=$('#nm').value.trim(),item=$('#it')?.value.trim();
+    if(!name||($('#it')&&!item)){$('#msg').textContent='Rellena los dos campos.';return}
+    send({type:'join',name,item,img:photo,col:aura});
+  };
+}
+function render(){
+  const inside=S.users.includes(me);
+  const key=JSON.stringify([S.phase,S.n,inside,H?S:[S.voted.length,S.users.length,S.cards,S.phase=='lobby'&&inside?S.count:0]]);
+  if(!H&&key==last)return; // no borrar lo que se está escribiendo
+  if(H&&S.phase=='lobby'&&!inside&&$('#nm')){$('#cnt').textContent=S.count;return}
+  if(!H&&!inside&&$('#nm')&&!$('#it')&&S.phase!='lobby'&&S.phase!='end')return;
+  last=key;
+  let h=`<h2>${esc(S.theme)}</h2>`;
+  if(S.phase=='lobby'){
+    if(H)h+=`<p>Código</p><h2 style="font-size:48px">${H.code}</h2><button class="alt" id="sharer">Copiar invitación</button><p><b id="cnt">${S.count}</b> propuestas</p><button id="start">Empezar torneo</button>`;
+    h+=inside?`<p>Ya estás dentro. ${S.count} propuestas, espera a que empiece.</p>`:(H?'<h3>Juega tú también</h3>':'')+entry();
+  }else if(!inside&&!H&&S.phase!='end')h+='<p>La partida ya ha empezado. Entra con tu nombre para votar.</p>'+entry();
+  else if(S.phase=='end'){
+    h+='<h2>Clasificación final</h2>'+S.cards.map((c,i)=>`<div class="row" style="animation-delay:${i*.08}s"><span class="rank">${i+1}</span>${pic(c)||'<span></span>'}<div>${thing(c)}<small>${esc(c.name)}</small></div><small>${c.pts} pts</small></div>`).join('');
+    if(H)h+='<button id="new">Nueva partida</button>';
+  }else{
+    h+=`<h3>${esc(S.title)}</h3><div class="vs">`+S.cards.map((c,i)=>{
+      const mine=c.id==me&&!S.own&&S.mode=='duelo';
+      let x=`<div class="card ${S.win==c.id?'win':''}">${pic(c)}${thing(c)}<div>${esc(c.name)}</div>`;
+      if(S.phase=='result')x+=`<h2>${S.res[i]} ${S.mode=='duelo'?'votos':'de nota'}</h2>`;
+      else if(S.mode=='duelo')x+=`<button data-v="${esc(c.id)}" ${mine||!inside?'disabled':''}>${mine?'Es la tuya':'Esta es mejor'}</button>`;
+      else x+=`<div class="nums" data-i="${i}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}" ${inside?'':'disabled'}>${n}</button>`).join('')}</div>`;
+      return x+'</div>'}).join('')+'</div>';
+    if(S.phase=='vote'){
+      h+=`<p>${S.voted.includes(me)?'Voto enviado (puedes cambiarlo). ':''}Han votado ${S.voted.length} de ${S.users.length}</p>`;
+      if(H)h+='<button class="alt" id="rev">Cerrar votación</button>';
+    }else{
+      if(S.coin)h+='<p>Empate: decidido a cara o cruz.</p>';
+      h+=H?'<button id="nx">Siguiente</button>':'<p>Esperando al admin…</p>';
+    }
+  }
+  if(H&&S.phase!='lobby')h+=`<label>Nombres (admin)<select id="live">${nameOpts(H.show)}</select></label>`;
+  app.innerHTML=h;
+  if($('#in'))bindEntry();
+  if(H){
+    const on=(id,f)=>{if($(id))$(id).onclick=f};
+    on('#sharer',()=>{const t=location.origin+location.pathname+'?sala='+H.code+(H.pass?' (contraseña: '+H.pass+')':'');navigator.clipboard.writeText(t).then(()=>$('#msg').textContent='Invitación copiada',()=>$('#msg').textContent=t)});
+    on('#start',()=>{const ids=Object.keys(H.items);if(ids.length<2){$('#msg').textContent='Hacen falta al menos 2 propuestas.';return}$('#msg').textContent='';H.groups=[shuffle(ids)];newRound()});
+    on('#rev',()=>{if(Object.keys(H.votes).length)reveal();else $('#msg').textContent='Aún no ha votado nadie.'});
+    on('#nx',nextMatch);
+    on('#new',()=>{try{localStorage.removeItem('wibHost')}catch(e){}location.href=location.pathname});
+    if($('#live'))$('#live').onchange=e=>{H.show=e.target.value;publish()};
+  }
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sel.v=b.dataset.v;b.classList.add('done');send({type:'vote',match:S.n,v:sel.v})});
+  if(sel.n!==S.code+S.n)sel={n:S.code+S.n,v:null,notes:[0,0]};
+  const notes=sel.notes;
+  app.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('done',b.dataset.v===sel.v));
+  app.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('done',notes[b.parentElement.dataset.i]==b.dataset.n));
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
+    const box=b.parentElement;box.querySelectorAll('button').forEach(x=>x.classList.remove('done'));b.classList.add('done');
+    notes[box.dataset.i]=+b.dataset.n;
+    if(notes[0]&&notes[1])send({type:'vote',match:S.n,v:notes.slice()});
+  });
+}
+home();
+const sp=document.createElement('div');sp.id='splash';sp.setAttribute('role','status');
+sp.append($('header .logo').cloneNode(true));sp.insertAdjacentHTML('beforeend','<p>Starting</p>');
+document.body.append(sp);
+setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},3200);
+</script></body></html>

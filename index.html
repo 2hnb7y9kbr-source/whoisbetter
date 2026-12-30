@@ -93,6 +93,19 @@ html::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 #splash::before{inset:-20%;background:radial-gradient(40% 35% at 20% 20%,#1d2b6b99,transparent),radial-gradient(40% 35% at 85% 75%,#4a1d6b80,transparent);animation:drift 18s ease-in-out infinite alternate}
 #splash::after{inset:-48px;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;-webkit-mask:radial-gradient(#000,transparent 80%);mask:radial-gradient(#000,transparent 80%);animation:grid 6s linear infinite}
 #splash>*{z-index:1}
+.tabla .row{grid-template-columns:40px 34px 1fr auto;animation:slide .8s cubic-bezier(.32,1.2,.5,1) backwards}
+@keyframes slide{from{opacity:0;translate:0 calc(var(--d)*76px)}}
+.mv{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:12px;color:var(--m)}.mv.up{color:#32d74b}.mv.down{color:#ff453a}
+.mv.up .ico{animation:nudge .7s ease-in-out 4 alternate}.mv.down .ico{animation:nudge .7s ease-in-out 4 alternate-reverse}
+@keyframes nudge{to{transform:translateY(-4px)}}
+.champ{max-width:260px;margin:0 auto 10px;width:100%}
+.vs.notas{grid-template-columns:1fr;grid-auto-rows:auto}
+.vs.notas .nums{gap:8px;max-width:340px}.vs.notas .nums button{aspect-ratio:1;min-height:0;padding:0;font-size:20px;border-radius:14px;border:1px solid var(--line)}
+#visor{position:fixed;inset:0;z-index:25;background:#0c0b14;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.lienzo{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}.mundo{position:absolute;top:0;left:0;transform-origin:0 0;text-align:left}.mundo svg{display:block}
+.mundo .nodo{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--ease),filter .3s}
+.mundo .nodo.foco{transform:scale(1.2);filter:drop-shadow(0 0 10px #ffffff88)}
+.barra{display:grid;grid-template-columns:1.3fr .7fr .7fr 1.6fr 1.6fr;gap:6px;padding:8px}.barra button{margin:0;padding:8px 2px;font-size:14px}
 </style></head><body><main>
 <header><svg class="logo" viewBox="0 -24 96 120" aria-hidden="true"><defs><linearGradient id="g1" x2="1" y2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="g2" x2="1" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#e11d74"/></linearGradient></defs><rect class="l" x="6" y="24" width="46" height="60" rx="12" fill="url(#g1)" transform="rotate(-9 29 54)"/><rect class="r" x="44" y="24" width="46" height="60" rx="12" fill="url(#g2)" transform="rotate(9 67 54)"/><path d="M32 22l-2-16 11 8 7-12 7 12 11-8-2 16z" fill="#ffd60a" class="crown"/><path class="bolt" d="M53 36L35 60h12l-4 20 19-27H50z" fill="#fff"/></svg><h1 aria-label="Who is better"><small>WHO IS</small><b>BETTER</b></h1></header>
 <div id="app"></div><p id="msg" role="status"></p>
@@ -103,7 +116,7 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const P={c:'M12 5v14M5 12h14',j:'M14 4h5v16h-5M4 12h11M11 8l4 4-4 4',r:'M4 12a8 8 0 1 0 3-6M4 4v5h5',go:'M5 12h14M13 6l6 6-6 6',in:'M7 4l13 8-13 8z',start:'M7 4l13 8-13 8z',sharer:'M9 9h11v11H9zM5 15H4V4h11v1',rev:'M4 13l5 5L20 6',nx:'M5 12h14M13 6l6 6-6 6',new:'M12 5v14M5 12h14',bk:'M19 12H5M11 6l-6 6 6 6',vote:'M4 13l5 5L20 6',img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4'};
+const P={llave:'M4 5h5v6h6M4 17h5v-6M15 11h5',tab:'M4 6h16M4 12h16M4 18h16',c:'M12 5v14M5 12h14',j:'M14 4h5v16h-5M4 12h11M11 8l4 4-4 4',r:'M4 12a8 8 0 1 0 3-6M4 4v5h5',go:'M5 12h14M13 6l6 6-6 6',in:'M7 4l13 8-13 8z',start:'M7 4l13 8-13 8z',sharer:'M9 9h11v11H9zM5 15H4V4h11v1',rev:'M4 13l5 5L20 6',nx:'M5 12h14M13 6l6 6-6 6',new:'M12 5v14M5 12h14',bk:'M19 12H5M11 6l-6 6 6 6',vote:'M4 13l5 5L20 6',img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4'};
 const ico=n=>`<svg class="ico" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 const pic=c=>c.img?`<img class="pic" src="${esc(c.img)}" alt="">`:'';
 const COLORS=['#0a84ff','#30d5c8','#32d74b','#ffd60a','#ff9f0a','#ff453a','#ff375f','#bf5af2'];
@@ -154,12 +167,19 @@ function publish(){
   const card=id=>{const i=H.items[id];return{id,item:i.item,img:i.img,col:i.col,name:show?i.name:'',pts:i.pts}};
   S={code:H.code,phase:H.phase,theme:H.theme,mode:H.mode,own:H.own,n:H.n,title:H.title,users:Object.keys(H.users),
     count:Object.keys(H.items).length,voted:Object.keys(H.votes||{}),win:H.win,res:H.res,coin:H.coin,
+    table:H.phase=='lobby'?[]:order().map(id=>({...card(id),img:'',d:H.move?.[id]||0})),
+    hist:H.phase=='end'?H.hist:[],
     cards:H.phase=='end'?H.groups.flat().map(card):H.match?H.match.map(card):[]};
   client.publish(base+'/state',JSON.stringify(S),{qos:1,retain:true});
   render();
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 /* Cada ronda divide cada grupo en ganadoras y perdedoras hasta ordenar todos los puestos */
+/* Orden provisional: ganadoras, pendientes y perdedoras de cada grupo */
+function order(){
+  if(H.phase=='end')return H.groups.flat();
+  return H.groups.flatMap((g,i)=>{const r=H.res_g[i];return[...r.w,...g.filter(x=>!r.w.includes(x)&&!r.l.includes(x)),...r.l]});
+}
 function newRound(){
   const big=Math.max(...H.groups.map(g=>g.length));
   if(big<2){H.phase='end';H.match=null;H.votes={};return publish()}
@@ -189,11 +209,14 @@ function reveal(){
   const w=H.coin?H.match[Math.random()*2|0]:H.match[r[0]>r[1]?0:1],l=w==a?b:a;
   H.items[a].pts=Math.round((H.items[a].pts+r[0])*10)/10;
   H.items[b].pts=Math.round((H.items[b].pts+r[1])*10)/10;
-  H.res_g[H.gi].w.push(w);H.res_g[H.gi].l.push(l);
-  Object.assign(H,{res:r,win:w,phase:'result'});publish();
+  const before=order();H.res_g[H.gi].w.push(w);H.res_g[H.gi].l.push(l);
+  H.move=Object.fromEntries(order().map((id,i)=>[id,before.indexOf(id)-i]));
+  (H.hist=H.hist||[]).push({a,b,w});Object.assign(H,{res:r,win:w,phase:'result'});publish();
 }
 
 /* ---------- pantallas ---------- */
+const arrow=d=>d?`<span class="mv ${d>0?'up':'down'}"><svg class="ico" viewBox="0 0 24 24"><path d="${d>0?'M12 19V5M6 11l6-6 6 6':'M12 5v14M6 13l6 6 6-6'}"/></svg>${Math.abs(d)}</span>`:'<span class="mv">=</span>';
+const table=()=>'<div class="tabla">'+(S.table||[]).map((c,i)=>`<div class="row" style="--d:${c.d};animation-delay:${i*.06}s"><span class="rank">${i+1}</span>${S.mode=='duelo'?arrow(c.d):'<span></span>'}<div>${thing(c)}<small>${esc(c.name)}</small></div><small>${c.pts} pts</small></div>`).join('')+'</div>';
 function home(){
   const room=new URLSearchParams(location.search).get('sala');
   const saved=get('wibHost');
@@ -255,13 +278,14 @@ function render(){
     h+=inside?`<p>Ya estás dentro. ${S.count} propuestas, espera a que empiece.</p>`:(H?'<h3>Juega tú también</h3>':'')+entry();
   }else if(!inside&&!H&&S.phase!='end')h+='<p>La partida ya ha empezado. Entra con tu nombre para votar.</p>'+entry();
   else if(S.phase=='end'){
-    h+='<h2>Clasificación final</h2>'+S.cards.map((c,i)=>`<div class="row" style="animation-delay:${i*.08}s"><span class="rank">${i+1}</span>${pic(c)||'<span></span>'}<div>${thing(c)}<small>${esc(c.name)}</small></div><small>${c.pts} pts</small></div>`).join('');
+    const top=S.cards[0];
+    if(top)h+=`<h3>Ganador del torneo</h3><div class="card champ">${pic(top)}${thing(top)}<div>${esc(top.name)}</div></div>${S.mode=='duelo'?'<button id="llave">Ver cuadro del torneo</button>':''}<button id="tab">Ver tabla clasificatoria</button>`;
     if(H)h+='<button id="new">Nueva partida</button>';
   }else{
-    h+=`<h3>${esc(S.title)}</h3><div class="vs">`+S.cards.map((c,i)=>{
+    h+=`<h3>${esc(S.title)}</h3><div class="vs ${S.mode}">`+S.cards.map((c,i)=>{
       const mine=c.id==me&&!S.own&&S.mode=='duelo';
       let x=`<div class="card ${S.win==c.id?'win':''}">${pic(c)}${thing(c)}<div>${esc(c.name)}</div>`;
-      if(S.phase=='result')x+=`<h2>${S.res[i]} ${S.mode=='duelo'?'votos':'de nota'}</h2>`;
+      if(S.phase=='result')x+=`<h2>${S.res[i]} ${S.mode=='duelo'?(S.res[i]==1?'voto':'votos'):'de nota'}</h2>`;
       else if(S.mode=='duelo')x+=`<button data-v="${esc(c.id)}" ${mine||!inside?'disabled':''}>${mine?'Es la tuya':'Esta es mejor'}</button>`;
       else x+=`<div class="nums" data-i="${i}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}" ${inside?'':'disabled'}>${n}</button>`).join('')}</div>`;
       return x+'</div>'}).join('')+'</div>';
@@ -273,13 +297,16 @@ function render(){
       h+=H?'<button id="nx">Siguiente</button>':'<p>Esperando al admin…</p>';
     }
   }
+  if(S.phase=='result')h+='<h2>Así va la clasificación</h2>'+table();
   if(H&&S.phase!='lobby')h+=`<label>Nombres (admin)<select id="live">${nameOpts(H.show)}</select></label>`;
   app.innerHTML=h;
   if($('#in'))bindEntry();
+  if($('#tab'))$('#tab').onclick=()=>visor(tablaImg(),'wib-tabla');
+  if($('#llave'))$('#llave').onclick=()=>visor(llave(),'wib-cuadro');
   if(H){
     const on=(id,f)=>{if($(id))$(id).onclick=f};
     on('#sharer',()=>{const t=location.origin+location.pathname+'?sala='+H.code+(H.pass?' (contraseña: '+H.pass+')':'');navigator.clipboard.writeText(t).then(()=>$('#msg').textContent='Invitación copiada',()=>$('#msg').textContent=t)});
-    on('#start',()=>{const ids=Object.keys(H.items);if(ids.length<2){$('#msg').textContent='Hacen falta al menos 2 propuestas.';return}$('#msg').textContent='';H.groups=[shuffle(ids)];newRound()});
+    on('#start',()=>{const ids=Object.keys(H.items);if(ids.length<2){$('#msg').textContent='Hacen falta al menos 2 propuestas.';return}$('#msg').textContent='';H.hist=[];H.move={};H.groups=[shuffle(ids)];newRound()});
     on('#rev',()=>{if(Object.keys(H.votes).length)reveal();else $('#msg').textContent='Aún no ha votado nadie.'});
     on('#nx',nextMatch);
     on('#new',()=>{try{localStorage.removeItem('wibHost')}catch(e){}location.href=location.pathname});
@@ -296,6 +323,71 @@ function render(){
     if(notes[0]&&notes[1])send({type:'vote',match:S.n,v:notes.slice()});
   });
 }
+/* ---------- cuadro, tabla en imagen y visor ---------- */
+const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#0a84ff';
+const tx=(x,y,t,sz,o='')=>`<text x="${x}" y="${y}" font-family="-apple-system,Helvetica,sans-serif" font-size="${sz}" font-weight="700" text-anchor="middle" fill="#f5f5f7" ${o}>${esc(t)}</text>`;
+const cut=(t,n=17)=>t&&t.length>n?t.slice(0,n-1)+'…':t||'';
+const trazo=d=>`<path d="${d}" fill="none" stroke="#0b0822" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`;
+const wib=(x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 512 512"><rect x="64" y="150" width="200" height="270" rx="48" fill="#2f80f5" transform="rotate(-10 164 285)"/><rect x="248" y="150" width="200" height="270" rx="48" fill="#d63a9e" transform="rotate(10 348 285)"/><path d="M190 128l-14-86 50 40 30-58 30 58 50-40-14 86z" fill="#ffd60a"/>${['M46 222v1M46 266q0 22-12 34q-14 30 14 40q18 4 28-8','M96 236l22 108 32-70 32 70 22-108','M338 236v108h34q34-2 34-28t-34-28h-34M372 288q28-2 28-26t-30-26h-32','M438 248q6-20 28-14q22 12 2 36q-16 14-16 34M452 344v1'].map(trazo).join('')}<path d="M284 150L222 304h40l-24 136 92-184h-44l34-106z" fill="#ffe45c" stroke="#0b0822" stroke-width="14" stroke-linejoin="round"/></svg>`;
+const hoja=(w,h,body)=>({w,h,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#0c0b14"/>${body}</svg>`});
+const caja=(x,y,w,c,extra='')=>`<g class="nodo"><rect x="${x}" y="${y}" width="${w}" height="56" rx="14" fill="#17151f"/><rect x="${x}" y="${y}" width="${w}" height="56" rx="14" fill="${col(c.col)}" fill-opacity=".22" stroke="${col(c.col)}" stroke-width="2.5"/>${tx(x+w/2,y+(c.name?26:34),cut(c.item),16)}${c.name?tx(x+w/2,y+45,cut(c.name,22),12,'opacity=".65"'):''}${extra}</g>`;
+
+function llave(){
+  const by=Object.fromEntries(S.cards.map(c=>[c.id,c]));
+  const nodo=(id,top)=>{for(let i=top-1;i>=0;i--){const m=S.hist[i];if(m.w==id)return{id,kids:[nodo(m.a,i),nodo(m.b,i)]}}return{id}};
+  const root=nodo(S.cards[0].id,S.hist.length);
+  const hondo=n=>n.kids?1+Math.max(...n.kids.map(hondo)):0;
+  const D=Math.max(...root.kids.map(hondo));
+  const sides=root.kids.map(k=>{let rows=0;const list=[];(function pon(n,l){
+    n.l=l;if(n.kids){n.kids.forEach(q=>pon(q,l+1));n.row=(n.kids[0].row+n.kids[1].row)/2}else n.row=rows++;list.push(n)})(k,0);return{k,list,rows}});
+  const BW=170,CW=200,W=2*(40+D*CW+BW)+60,rows=Math.max(...sides.map(s=>s.rows)),top=290,H2=top+rows*76+70;
+  let lines='',boxes='';
+  sides.forEach((s,i)=>{
+    const X=n=>i?W-40-BW-(D-n.l)*CW:40+(D-n.l)*CW, Y=n=>top+(rows-s.rows)*38+n.row*76;
+    s.list.forEach(n=>{boxes+=caja(X(n),Y(n),BW,by[n.id]);
+      (n.kids||[]).forEach(q=>{const x1=X(q)+(i?0:BW),x2=X(n)+(i?BW:0),mx=(x1+x2)/2;lines+=`<path d="M${x1} ${Y(q)+28}H${mx}V${Y(n)+28}H${x2}" fill="none" stroke="${q.id==n.id?col(by[q.id].col):'#ffffff40'}" stroke-width="2.5"/>`})});
+    s.x=i?X(s.k):X(s.k)+BW;s.y=Y(s.k)+28;
+  });
+  lines+=`<path d="M${sides[0].x} ${sides[0].y}L${W/2} ${sides[0].y}L${W/2} ${sides[1].y}L${sides[1].x} ${sides[1].y}M${W/2} 250V${Math.min(sides[0].y,sides[1].y)}" fill="none" stroke="#ffd60a" stroke-width="2.5"/>`;
+  return hoja(W,H2,wib(W/2-65,6,130)+tx(W/2,170,'GANADOR',20,'letter-spacing="4"')+lines+boxes+caja(W/2-110,190,220,{...by[root.id],col:'#ffd60a'})+tx(W/2,H2-28,S.theme,24));
+}
+function tablaImg(){
+  const W=600,flechas=S.mode=='duelo';
+  const body=S.table.map((c,i)=>{const y=230+i*72,gold=['#ffd60a','#d4d4d8','#d98e4a'][i];
+    return `<g class="nodo"><rect x="24" y="${y}" width="552" height="64" rx="16" fill="#17151f"/><rect x="36" y="${y+12}" width="40" height="40" rx="11" fill="${gold||'#34313f'}"/>${tx(56,y+38,i+1,17,gold?'style="fill:#000"':'')}`
+    +(flechas?(c.d?`<path d="M94 ${y+(c.d>0?36:28)}l9 ${c.d>0?-12:12}l9 ${c.d>0?12:-12}z" fill="${c.d>0?'#32d74b':'#ff453a'}"/>`:tx(103,y+38,'=',18)):'')
+    +`<rect x="128" y="${y+8}" width="350" height="48" rx="13" fill="${col(c.col)}" fill-opacity=".22" stroke="${col(c.col)}" stroke-width="2"/>${tx(303,y+(c.name?29:38),cut(c.item,30),17)}${c.name?tx(303,y+48,cut(c.name,30),12,'opacity=".65"'):''}${tx(530,y+38,c.pts+' pts',15)}</g>`}).join('');
+  return hoja(W,250+S.table.length*72,wib(235,8,130)+tx(300,170,S.theme,26)+tx(300,205,'Clasificación',16,'opacity=".6"')+body);
+}
+function png({svg,w,h}){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const k=Math.min(2,Math.sqrt(12e6/(w*h))),c=document.createElement('canvas');c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(),'image/png')};im.onerror=ko;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+function visor(doc,name){
+  document.querySelector('#visor')?.remove();
+  const v=document.createElement('div');v.id='visor';
+  v.innerHTML=`<div class="lienzo"><div class="mundo">${doc.svg}</div></div><div class="barra"><button data-a="x">Cerrar</button><button data-a="-">−</button><button data-a="+">+</button><button data-a="s">Compartir</button><button data-a="d">Descargar</button></div>`;
+  document.body.append(v);
+  const L=v.querySelector('.lienzo'),M=v.querySelector('.mundo'),nodos=[...M.querySelectorAll('.nodo')];
+  let z=Math.min(1,Math.max(.5,L.clientWidth/doc.w)),x=(L.clientWidth-doc.w*z)/2,y=10,wait;
+  const foco=()=>{const r=L.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best,d=1e9;
+    nodos.forEach(n=>{const b=n.firstElementChild.getBoundingClientRect(),q=Math.hypot(b.left+b.width/2-cx,b.top+b.height/2-cy);if(q<d){d=q;best=n}});
+    nodos.forEach(n=>n.classList.toggle('foco',n==best))};
+  const pinta=()=>{M.style.transform=`translate(${x}px,${y}px) scale(${z})`;cancelAnimationFrame(wait);wait=requestAnimationFrame(foco)};
+  const zoom=(f,px=L.clientWidth/2,py=L.clientHeight/2)=>{const n=Math.min(3,Math.max(.15,z*f));x=px-(px-x)*n/z;y=py-(py-y)*n/z;z=n;pinta()};
+  const P2=new Map();
+  L.onpointerdown=e=>{L.setPointerCapture(e.pointerId);P2.set(e.pointerId,[e.clientX,e.clientY])};
+  L.onpointerup=L.onpointercancel=e=>P2.delete(e.pointerId);
+  L.onpointermove=e=>{const a=P2.get(e.pointerId);if(!a)return;const b=[e.clientX,e.clientY],o=[...P2].find(p=>p[0]!=e.pointerId)?.[1];P2.set(e.pointerId,b);
+    if(o){const r=L.getBoundingClientRect(),dist=p=>Math.hypot(p[0]-o[0],p[1]-o[1])||1;x+=(b[0]-a[0])/2;y+=(b[1]-a[1])/2;zoom(dist(b)/dist(a),(b[0]+o[0])/2-r.left,(b[1]+o[1])/2-r.top)}
+    else{x+=b[0]-a[0];y+=b[1]-a[1];pinta()}};
+  L.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.1:.9,e.offsetX,e.offsetY)};
+  let file;png(doc).then(b=>file=new File([b],name+'.png',{type:'image/png'})).catch(()=>$('#msg').textContent='No se pudo crear la imagen.');
+  const baja=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click()};
+  v.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;
+    if(k=='x')return v.remove();if(k=='+')return zoom(1.3);if(k=='-')return zoom(1/1.3);
+    if(!file)return;
+    if(k=='s'&&navigator.canShare?.({files:[file]}))navigator.share({files:[file]}).catch(()=>{});else baja()});
+  pinta();
+}
+
 home();
 const sp=document.createElement('div');sp.id='splash';sp.setAttribute('role','status');
 sp.append($('header .logo').cloneNode(true));sp.insertAdjacentHTML('beforeend','<p>Starting</p>');

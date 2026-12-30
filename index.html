@@ -93,9 +93,6 @@ html::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 #splash::before{inset:-20%;background:radial-gradient(40% 35% at 20% 20%,#1d2b6b99,transparent),radial-gradient(40% 35% at 85% 75%,#4a1d6b80,transparent);animation:drift 18s ease-in-out infinite alternate}
 #splash::after{inset:-48px;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;-webkit-mask:radial-gradient(#000,transparent 80%);mask:radial-gradient(#000,transparent 80%);animation:grid 6s linear infinite}
 #splash>*{z-index:1}
-body::after{display:none}
-#warp{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-#app{backdrop-filter:blur(3px) saturate(1.6);-webkit-backdrop-filter:blur(3px) saturate(1.6);background:#ffffff0d}
 </style></head><body><main>
 <header><svg class="logo" viewBox="0 -24 96 120" aria-hidden="true"><defs><linearGradient id="g1" x2="1" y2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="g2" x2="1" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#e11d74"/></linearGradient></defs><rect class="l" x="6" y="24" width="46" height="60" rx="12" fill="url(#g1)" transform="rotate(-9 29 54)"/><rect class="r" x="44" y="24" width="46" height="60" rx="12" fill="url(#g2)" transform="rotate(9 67 54)"/><path d="M32 22l-2-16 11 8 7-12 7 12 11-8-2 16z" fill="#ffd60a" class="crown"/><path class="bolt" d="M53 36L35 60h12l-4 20 19-27H50z" fill="#fff"/></svg><h1 aria-label="Who is better"><small>WHO IS</small><b>BETTER</b></h1></header>
 <div id="app"></div><p id="msg" role="status"></p>
@@ -305,21 +302,4 @@ sp.append($('header .logo').cloneNode(true));sp.insertAdjacentHTML('beforeend','
 document.body.append(sp);
 setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},3200);
 
-/* Rejilla que se abre hacia los lados detrás del cristal */
-const wc=document.createElement('canvas');wc.id='warp';document.body.prepend(wc);
-const wx=wc.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function warp(t){
-  const W=innerWidth,H2=innerHeight,d=Math.min(devicePixelRatio||1,2);
-  if(wc.width!=W*d||wc.height!=H2*d){wc.width=W*d;wc.height=H2*d}
-  wx.setTransform(d,0,0,d,0,0);wx.clearRect(0,0,W,H2);
-  const r=app.getBoundingClientRect(),cx=r.left+r.width/2,o=still?0:(t/125)%48;
-  const bend=(x,y)=>{const out=Math.max(r.top-y,y-r.bottom,0),k=r.height?Math.max(0,1-out/70):0;return cx+(x-cx)*(1+.2*k*k*(3-2*k))};
-  wx.strokeStyle='#ffffff1c';wx.lineWidth=1;wx.beginPath();
-  for(let x=o-48;x<W+48;x+=48)for(let y=0;y<=H2+8;y+=8)wx[y?'lineTo':'moveTo'](bend(x,y),y);
-  for(let y=o-48;y<H2+48;y+=48){wx.moveTo(0,y);wx.lineTo(W,y)}
-  wx.stroke();
-  if(!still)requestAnimationFrame(warp);
-}
-requestAnimationFrame(warp);
-if(still)new ResizeObserver(()=>requestAnimationFrame(warp)).observe(app);
 </script></body></html>

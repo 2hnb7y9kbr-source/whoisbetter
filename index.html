@@ -132,10 +132,18 @@ async function connect(code,pass){
   if(client)client.end(true);
   client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
   client.on('connect',()=>{$('#msg').textContent='';client.subscribe(base+(H?'/in':'/state'),{qos:1});if(H)publish()});
+  client.on('close',()=>$('#msg').textContent='Sin conexión con el servidor. Reintentando…');
   client.on('reconnect',()=>$('#msg').textContent='Conectando…');
   client.on('message',(t,m)=>{try{const d=JSON.parse(m);if(H)handle(d);else{S=d;render()}}catch(e){console.error(e)}});
 }
-function send(d){d.id=me;if(H)handle(d);else client.publish(base+'/in',JSON.stringify(d),{qos:1})}
+let pendJoin=null,pendVote=null;
+function send(d){d.id=me;if(H)return handle(d);if(d.type=='join')pendJoin=d;else pendVote=d;client.publish(base+'/in',JSON.stringify(d),{qos:1})}
+/* reenvía la entrada o el voto hasta que el admin lo confirme */
+setInterval(()=>{if(H||!S||!client)return;
+  if(pendJoin){if(S.users.includes(me)){pendJoin=null;$('#msg').textContent=''}else{send(pendJoin);$('#msg').textContent='Entrando… el admin tiene que volver a la pantalla del juego.'}}
+  if(pendVote){if(S.voted.includes(me)||S.n!=pendVote.match||S.phase!='vote')pendVote=null;else send(pendVote)}
+},2000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!client)return;if(!client.connected)client.reconnect();else if(H&&S)publish()});
 
 /* ---------- anfitrión ---------- */
 function handle(d){
